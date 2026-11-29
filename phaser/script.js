@@ -35,6 +35,7 @@ let tutorial;
 let coins2;
 let stanek1;
 let stanek2;
+let water;
 
 
 
@@ -160,16 +161,108 @@ function create() {
      stanek1 = this.add.image(1750, 500, 'stanek').setScale(1).setDepth(10);
      stanek2 = this.add.image(1300, 700, 'stanek2').setScale(2.5).setDepth(10).setVisible(false);
 
-     stanek1.setInteractive();
-     stanek1.on('pointerdown', () => {
+
+
+     stanek1.setInteractive({ useHandCursor: true });
+     stanek1.on("pointerdown", () => {
         stanek1.setVisible(false);
         stanek2.setVisible(true);
-     });
-     stanek2.setInteractive();
-     stanek2.on('pointerdown', () => {
-        stanek2.setVisible(false);
-        stanek1.setVisible(true);
-     });
+    });
+
+    stanek2.setInteractive();
+    stanek2.on("pointerdown", (pointer, localX, localY) => {
+        if (localX > 6 && localX < 49 && localY > 6 && localY < 70) {
+            if (score >= 25) {
+                score -= 25;
+                scoretext.setText('Score: ' + score);
+                
+                const dropCoin2 = () => {
+                    if (coins2.countActive(true) >= 5) {
+                        return;
+                    }
+                    const coin2 = coins2.create(850, 100, 'coin').setScale(2).setDepth(10);
+                    coin2.anims.play('spin', true);
+                    coin2.body.setGravityY(300);
+                    coin2.body.setCollideWorldBounds(true);
+                    this.time.delayedCall(650, () => {
+                        if (coin2.active) {
+                            coin2.body.setVelocityY(0);
+                            coin2.body.setAllowGravity(false);
+                        }
+                    });
+                }
+                this.time.addEvent({
+                    delay: 1000,
+                    callback: dropCoin2,
+                    loop: true
+                });
+            }
+        }
+        else {
+            stanek2.setVisible(false);
+            stanek1.setVisible(true);
+        }
+    });
+    stanek2.on("pointerdown", (pointer, localX, localY) => {
+        if (localX > 53 && localX < 96 && localY > 6 && localY < 70) { 
+            if (score >= 100) {
+                score -= 100;
+                scoretext.setText('Score: ' + score);
+
+                const dropCoin3 = () => {
+                    if (coins3.countActive(true) >= 5) {
+                        return;
+                    }
+                    const coin3 = coins3.create(950, 100, 'coin').setScale(2).setDepth(10);
+                    coin3.anims.play('spin', true);
+                    coin3.body.setGravityY(300);
+                    coin3.body.setCollideWorldBounds(true);
+                    this.time.delayedCall(650, () => {
+                        if (coin3.active) {
+                            coin3.body.setVelocityY(0);
+                            coin3.body.setAllowGravity(false);
+                        }
+                    });
+                }
+                this.time.addEvent({
+                    delay: 1000,
+                    callback: dropCoin3,
+                    loop: true
+                });
+            }
+         }
+    });
+    stanek2.on("pointerdown", (pointer, localX, localY) => {
+        if (localX > 100 && localX < 143 && localY > 6 && localY < 70) {
+            if (score >= 250) {
+                score -= 250;
+                scoretext.setText('Score: ' + score);
+
+                const dropCoin4 = () => {
+                    if (coins4.countActive(true) >= 5) {
+                        return;
+                    }
+                    const coin4 = coins4.create(1050, 100, 'coin').setScale(2).setDepth(10);
+                    coin4.anims.play('spin', true);
+                    coin4.body.setGravityY(300);
+                    coin4.body.setCollideWorldBounds(true);
+                    this.time.delayedCall(650, () => {
+                        if (coin4.active) {
+                            coin4.body.setVelocityY(0);
+                            coin4.body.setAllowGravity(false);
+                        }
+                    });
+                }
+                this.time.addEvent({
+                    delay: 1000,
+                    callback: dropCoin4,
+                    loop: true
+                });
+            }
+         }
+    });
+
+
 
 
      
@@ -208,6 +301,10 @@ function create() {
    //coin
 
    coins = this.physics.add.group();
+   coins2 = this.physics.add.group();
+   coins3 = this.physics.add.group();
+   coins4 = this.physics.add.group();
+   coins5 = this.physics.add.group();
 
   
    const dropCoin = () => {
@@ -235,30 +332,7 @@ function create() {
     loop: true
    });
 
-   coins2 = this.physics.add.group();
-
-   const dropCoin2 = () => {
-    if (coins2.countActive(true) >= 5) {
-      return;
-    }
-
-    const coin2 = coins2.create(850, 100, 'coin').setScale(2).setDepth(10);
-    coin2.anims.play('spin', true);
-    coin2.body.setGravityY(300);
-    coin2.body.setCollideWorldBounds(true);
-
-    this.time.delayedCall(650, () => {
-        if (coin2.active) {
-            coin2.body.setVelocityY(0);
-            coin2.body.setAllowGravity(false);
-        }
-    });
-   }
-   this.time.addEvent({
-    delay: 1000,
-    callback: dropCoin2,
-    loop: true
-   });
+   
 
 
    
@@ -296,6 +370,24 @@ this.physics.add.overlap(player, coins2, (player, coin2,) => {
     scoretext.setText('Score: ' + score);
     coin2.disableBody(true, true);
 
+    if (tutorial) {
+        tutorial.destroy();
+        tutorial = null;
+    }
+});
+this.physics.add.overlap(player, coins3, (player, coin3,) => {
+    score++;
+    scoretext.setText('Score: ' + score);
+    coin3.disableBody(true, true);
+    if (tutorial) {
+        tutorial.destroy();
+        tutorial = null;
+    }
+});
+this.physics.add.overlap(player, coins4, (player, coin4,) => {
+    score++;
+    scoretext.setText('Score: ' + score);
+    coin4.disableBody(true, true);
     if (tutorial) {
         tutorial.destroy();
         tutorial = null;
